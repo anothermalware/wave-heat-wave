@@ -1,7 +1,5 @@
-# Make sure you are inside your project folder
 cd wave-heat-wave
 
-# Create or update the Jenkinsfile
 cat << 'EOF' > Jenkinsfile
 pipeline {
     agent any
@@ -13,13 +11,14 @@ pipeline {
         }
         stage('Build') {
             steps {
-                sh 'python3 --version'
-                sh 'pip3 install -r requirements.txt'
+                sh 'python3 -m venv venv'
+                sh './venv/bin/pip install --upgrade pip'
+                sh './venv/bin/pip install -r requirements.txt'
             }
         }
         stage('Test') {
             steps {
-                sh 'python3 -m unittest discover'
+                sh './venv/bin/python -m unittest discover'
             }
         }
     }
@@ -33,8 +32,3 @@ pipeline {
     }
 }
 EOF
-
-# Commit and push to GitHub
-git add Jenkinsfile
-git commit -m "Add Jenkinsfile for CI/CD pipeline"
-git push origin main
