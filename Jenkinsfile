@@ -1,11 +1,6 @@
 pipeline {
     agent any
     stages {
-        stage('Checkout') {
-            steps {
-                git branch: 'main', url: 'https://github.com/anothermalware/wave-heat-wave.git'
-            }
-        }
         stage('Build') {
             steps {
                 sh 'python3 -m venv venv'
