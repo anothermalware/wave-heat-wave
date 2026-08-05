@@ -1,6 +1,3 @@
-cd wave-heat-wave
-
-cat << 'EOF' > Jenkinsfile
 pipeline {
     agent any
     stages {
@@ -31,4 +28,3 @@ pipeline {
         }
     }
 }
-
